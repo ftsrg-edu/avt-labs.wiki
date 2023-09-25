@@ -18,7 +18,7 @@ sudo snap install postman
 
 You need to install and configure a PostgreSQL database with the following configuration:
 
-     port: 15432
+     port: 5432
      username: postgres
      password: password
      database name: postgres
@@ -184,7 +184,7 @@ Take some time to get to know the application:
    * Try to query a person. For this, we need to add a person to the `person` table in the PostgreSQL database.
       * Connect to the database (see connection info above) using:
          * `psql -h HOST -p PORT -U USER -d DATABASE` command, or
-         * your IDE (in VS Code install necessary extensions, e.g. [SQLTools](https://marketplace.visualstudio.com/items?itemName=mtxr.sqltools) and its [driver](https://marketplace.visualstudio.com/items?itemName=mtxr.sqltools-driver-pg)).
+         * Your IDE may have integration (VS Code and IntelliJ IDEA Ultimate does).
       * Add a person with first name "John" and last name "Doe" to the table.
    * Query the person just added: http://localhost:8080/hello/Doe
    * Try to query the weather: http://localhost:8080/weather
@@ -247,4 +247,4 @@ We extended the person entity with location of their home given with GPS coordin
 For the weather service:
 1. Capture a new request with Postman. Replace the saved request in `weatherApiResponse.json` with the new one. Verify that tests pass the new request, and fix them, if needed.
 
-**CHECK**: create a screenshot about the code of the new test methods.
+**CHECK**: create screenshots about the code of the new test methods.
