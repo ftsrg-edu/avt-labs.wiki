@@ -101,11 +101,11 @@ There are several goals for GraphWalker, e.g.:
 
 SEE: [GraphWalker Maven](https://github.com/GraphWalker/graphwalker-project/wiki/Maven) (see the various goals in wiki pages on the right)
 
-# Exercises
+## Exercises
 
 __IMPORTANT__: Use the latest version of GraphWalker, as previous versions were not working on newer JDKs.
 
-## Try out GraphWalker Studio (1p)
+### Try out GraphWalker Studio (1p)
 
 Check out the [home page of GraphWalker](https://graphwalker.github.io/), and watch the short animations and read the text to understand:
 - how models can be created in the Studio web app,
@@ -129,17 +129,17 @@ Try out GraphWalker Studio:
 
 **CHECK:** Include a screenshot of your model in GraphWalker Studio running locally on your VM.
 
-## Windshield wiper exercise (2p)
+### Windshield wiper exercise (2p)
 
 In this exercise we will create the model from a specification, and write the adaptation code interacting with a Java implementation. (The system to model is greatly simplified compared to reality to fit the timeframe of the lab.)
 
-### Specification
+#### Specification
 
 The system under test is an automatic, rain-sensing windshield wiper controller. The controller receives the position the user sets for the wiper switch with possible values _off_, _speed one_, _speed two_ or _auto_. The controller in response sets the wiping interval for the wiper motor: for speed one it is 1 second and for speed two it is 0.5 seconds. In the auto mode the controller acts accordingly to the data received from the rain sensor: if the rain sensor reports light rain then it sets the interval to the same as used for speed one, while for heavy rain it sets the interval of speed two. If there is no rain, then it turns off the wiper (interval value 0).
 
 Your task is to test that the controller sets the correct interval values.
 
-### Project setup
+#### Project setup
 
 Use the WindshieldWiper skeleton project from the `model-based-testing` folder in this repository. Clone the `avt-labs` repository and navigate to the appropriate folder.
 
@@ -161,7 +161,7 @@ Use the WindshieldWiper skeleton project from the `model-based-testing` folder i
   mvn install
   ```
 
-### Create the model
+#### Tasks
 
 * Create a model representing the behavior of the SUT.
   - Open the `WiperModel.json` file from `wiper-test/test/resources` in Studio as a starter.
