@@ -1,9 +1,24 @@
-The goal of this homework is to try out model-based testing (MBT) and a model-based test generator tool.
+The goal of this homework is to try out different test generation methods:
+1. model-based testing (MBT) and a model-based test generator tool,
+1. and code based test generation.
 
-In the homework we will use the open-source [GraphWalker](http://graphwalker.github.io) tool. (There are many more MBT tools, see e.g. [this overview](http://mit.bme.hu/~micskeiz/pages/mbt.html).)
+# Environment setup
 
+Setup a VM with Ubuntu 22.04. If you do not want to install the OS yourself, there are ready-made VMs available to download on [OSboxes](https://www.osboxes.org/ubuntu/).
 
-# Overview of GraphWalker
+This homework will require Java 17, and an IDE to edit the code. These can be installed via:
+
+```
+sudo apt update
+sudo apt install openjdk-17-jdk
+sudo snap install intellij-idea-community --classic
+```
+
+# Model-based testing (MBT)
+
+In this homework we will use the open-source [GraphWalker](http://graphwalker.github.io) tool. (There are many more MBT tools, see e.g. [this overview](http://mit.bme.hu/~micskeiz/pages/mbt.html).)
+
+## Overview of GraphWalker
 
 GraphWalker in a nutshell: GraphWalker
 
@@ -11,7 +26,7 @@ GraphWalker in a nutshell: GraphWalker
  - can _generate paths_ from the graph model using different algorithms and coverage criteria, and
  - uses Java code for the adaptation layer to connect the model to the implementation to support test execution.
 
-## Modeling
+### Modeling
 
  - Models are stored in _JSON_ format and can be created in GraphWalker Studio.
  - The model is a combination of a **Usage and System model** (according to the terminology used in the lecture). The SUT is modeled from a testing point of view:
@@ -27,7 +42,7 @@ GraphWalker in a nutshell: GraphWalker
 
 The recommendation of the authors of GraphWalker is to try to model first with simple FSMs, and use only EFSMs (variables) when necessary, as it greatly increases complexity.
 
-## Test generation
+### Test generation
 
 GraphWalker supports the following **generators**:
  - random and weighted random walk,
@@ -46,7 +61,7 @@ Tests can be generated **offline** or **online**:
 
 SEE: [Generators and stop conditions](https://github.com/GraphWalker/graphwalker-project/wiki/Generators-and-stop-conditions)
 
-## Test adaptation
+### Test adaptation
 
 An adaptation layer is required to concretize the abstract model elements and map them to the elements of the implementation.
 
@@ -56,17 +71,17 @@ The structure of the adaptation code is the following:
  - GraphWalker generates an **interface** from the model, where for each node and edge there is a method without parameters.
  - Tests should **implement** this interface and call the SUT in the methods for edges, and verify the SUT's response or state using `assert` or `verify` calls in the methods for nodes.
 
-## Usage of GraphWalker
+### Usage of GraphWalker
 
 GraphWalker is quite flexible and can be used and configured in several ways.
 
-### Command line interface (CLI)
+#### Command line interface (CLI)
 
 GraphWalker binary (`graphwalker-cli-X.Y.Z.jar`) needs to be downloaded from the project's website, and called from the command line.
 
 The location of the model, the generator and stopping condition to use can be specified as parameters.
 
-### Maven
+#### Maven
 
 GraphWalker can be used directly in a Maven build just by adding GraphWalker as a dependency in the `pom.xml`. We will use this method in the current lab.
 
@@ -90,7 +105,7 @@ SEE: [GraphWalker Maven](https://github.com/GraphWalker/graphwalker-project/wiki
 
 __IMPORTANT__: Use the latest version of GraphWalker, as previous versions were not working on newer JDKs.
 
-## Try out GraphWalker Studio
+## Try out GraphWalker Studio (1p)
 
 Check out the [home page of GraphWalker](https://graphwalker.github.io/), and watch the short animations and read the text to understand:
 - how models can be created in the Studio web app,
@@ -100,7 +115,7 @@ Try out GraphWalker Studio:
  - Download the latest GraphWalker studio.
  - Start it using the following command:
      ```
-     java -jar graphwalker-studio-4.3.1.jar
+     java -jar graphwalker-studio-4.3.2.jar
      ```
  - Open the following URL in your browser:
      ```
@@ -112,7 +127,9 @@ Try out GraphWalker Studio:
  - Simulate the model with the Play button.
  - Save the model. It will download it as `test.json` that can be later renamed.
 
-## Windshield wiper exercise
+**CHECK:** Include a screenshot of your model in GraphWalker Studio running locally on your VM.
+
+## Windshield wiper exercise (2p)
 
 In this exercise we will create the model from a specification, and write the adaptation code interacting with a Java implementation. (The system to model is greatly simplified compared to reality to fit the timeframe of the lab.)
 
@@ -124,7 +141,7 @@ Your task is to test that the controller sets the correct interval values.
 
 ### Project setup
 
-Use the WindshieldWiper skeleton project from the `hw1-model-based-testing` folder in this repository. Clone the `avt-labs` repository and navigate to the appropriate folder.
+Use the WindshieldWiper skeleton project from the `model-based-testing` folder in this repository. Clone the `avt-labs` repository and navigate to the appropriate folder.
 
 * The project consists of three sub-modules:
   * `wiper-api`: interface of the SUT,
@@ -144,7 +161,7 @@ Use the WindshieldWiper skeleton project from the `hw1-model-based-testing` fold
   mvn install
   ```
 
-### Create the model (2p)
+### Create the model
 
 * Create a model representing the behavior of the SUT.
   - Open the `WiperModel.json` file from `wiper-test/test/resources` in Studio as a starter.
@@ -155,10 +172,6 @@ Use the WindshieldWiper skeleton project from the `hw1-model-based-testing` fold
 * Change to the `wiper-test` folder and check the syntax of your model with the command
 
     `mvn graphwalker:validate-test-models`
-
-**CHECK**: Create a screenshot of your final model.
-
-### Generate the interface (1p)
 
 * Take a look at the `wiper-api` project. It consists of the following main parts:
   - Interface of the SUT: `WiperController`
@@ -175,10 +188,6 @@ Use the WindshieldWiper skeleton project from the `hw1-model-based-testing` fold
   - Take a look at the generated interface: it has the `@Model` annotation for the class, and `@Edge` and `@Vertex` annotations for the model elements.
   - Note: GraphWalker will not generate a method for the `start` vertex as this is more like an initial pseudo-state. Place your initialization code in the method generated for the edge going out from start.
 
-**CHECK**: Create a screenshot of the generated interface.
-
-### Implement the test code (1p)
-
 * The task is now to implement this interface in a test adaptation code.
   - Create a class called `WiperModelTest` under `src/test/java` in the proper package hierarchy.
   - Add the following annotation, extends and implements directives to the class:
@@ -193,10 +202,6 @@ Use the WindshieldWiper skeleton project from the `hw1-model-based-testing` fold
     - Methods for nodes need to check the state or interactions of the SUT.
   - As WiperMotor is not implemented yet, use Mockito to mock it.
 
-**CHECK**: Create a screenshot of your final test code.
-
-### Execute your tests (1p)
-
 * Add a suitable generator and stopping condition to the `@GraphWalker` annotation.
 * You can start generating tests with
 
@@ -204,4 +209,8 @@ Use the WindshieldWiper skeleton project from the `hw1-model-based-testing` fold
 
 * Did you find any problems in the implementation?
 
-**CHECK**: Create a screenshot of the output of GraphWalker, and answer the question above.
+**CHECK:** Create a screenshot of your final model.
+
+**CHECK:** Create a screenshot of your final test code and create a screenshot from the output of GraphWalker.
+
+**CHECK:** Answer the question whether you found any problems. If so, elaborate on what the issue is.
