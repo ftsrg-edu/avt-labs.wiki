@@ -33,7 +33,7 @@ Download the latest pre-release version (v6.1.0) of [Alloy](https://alloytools.o
 We recommend the package for your operating system and computer architecture (e.g., 
 `alloy-6.1.0.8-linux-amd64.tar.gz`, `alloy-6.1.0.8-mac-aarch64.zip`, `alloy-6.1.0.8-mac-amd64.zip`, or `alloy-6.1.0.8-windows-amd64.zip`) so that you can use C-based SAT solvers in addition to the Java-based Sat4J solver.
 
-Open the `hw3-alloy/hw3.als` ([CODE](https://github.com/ftsrg-edu/avt-labs/hw3-alloy/hw3.als)) file in Alloy and generate a model with the *Execute* button as a sanity check. You can use the *Show* button to view the model.
+Open the `hw3-alloy/hw3.als` ([CODE](https://github.com/ftsrg-edu/avt-labs/blob/master/hw3-alloy/hw3.als)) file in Alloy and generate a model with the *Execute* button as a sanity check. You can use the *Show* button to view the model.
 
 Select a SAT solver using the *Options > Solver* submenu. If no alternative SAT solver can be selected, Alloy failed to load the corresponding native libraries. In this case, double-check that you have downloaded the right package for your operating system and computer architecture.
 
@@ -43,7 +43,7 @@ Select a SAT solver using the *Options > Solver* submenu. If no alternative SAT 
 
 ## Extend the specification (1p)
 
-Open the `hw3-alloy/hw3.als` ([CODE](https://github.com/ftsrg-edu/avt-labs/hw3-alloy/hw3.als)) file in Alloy (if you have not done so yet during the setup of the environment) and familiarize yourself with the specification. Observe how the concepts from the [metamodel](#introduction) are mapped to Alloy specifications and try generating some models.
+Open the `hw3-alloy/hw3.als` ([CODE](https://github.com/ftsrg-edu/avt-labs/blob/master/hw3-alloy/hw3.als)) file in Alloy (if you have not done so yet during the setup of the environment) and familiarize yourself with the specification. Observe how the concepts from the [metamodel](#introduction) are mapped to Alloy specifications and try generating some models.
 
 Observe that we need to specify the number of bits used to represent `int` values in the model.
 The initial code specifies [4-bit signed integers](https://alloy.readthedocs.io/en/latest/language/sets-and-relations.html#integers) (unsigned integers are not available in Alloy).
