@@ -1,0 +1,1 @@
+The goal of this homework is to implement a simple model checker using the BMC algorithm for control flow automata.
