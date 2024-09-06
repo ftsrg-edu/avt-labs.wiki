@@ -132,7 +132,7 @@ We changed and simplified the exercise for the current homework, thus some parts
 
 **Use this AVT version**: [CODE](https://github.com/ftsrg-edu/avt-labs/tree/master/hw2-advanced-testing)
 
-The application can store data about people (first name, last name), and offers some REST APIs to query people data and the actual weather (using an external weather API, OpenWeather).
+The application can store data about people (first name, last name), and offers some REST APIs to query people data and the current weather (using an external weather API, OpenWeather).
 
 Here are some useful diagram showing how the system was built up. The project was built using the [Spring framework](https://docs.spring.io).
 
