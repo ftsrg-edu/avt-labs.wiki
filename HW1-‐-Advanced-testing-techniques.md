@@ -26,7 +26,7 @@ You need to install and configure a PostgreSQL database with the following confi
 
  _(In a production system you shall use more secure usernames, passwords and authorization. For this lab we can use these non-secure authentication information.)_
 
-Note: These predefined attributes can be found in [application.properties](https://github.com/ftsrg-edu/avt-labs/blob/master/hw2-advanced-testing/src/main/resources/application.properties), in case you need to modify them.
+Note: These predefined attributes can be found in [application.properties](https://github.com/ftsrg-edu/avt-labs/blob/master/hw1-advanced-testing/src/main/resources/application.properties), in case you need to modify them.
 
 You can change the password by issuing the following command:
 
@@ -131,7 +131,7 @@ This homework is created from the article [The Practical Test Pyramid](https://m
 
 We changed and simplified the exercise for the current homework, thus some parts of the code differ.
 
-**Use this AVT version**: [CODE](https://github.com/ftsrg-edu/avt-labs/tree/master/hw2-advanced-testing)
+**Use this AVT version**: [CODE](https://github.com/ftsrg-edu/avt-labs/tree/master/hw1-advanced-testing)
 
 The application can store data about people (first name, last name), and offers some REST APIs to query people data and the current weather (using an external weather API, OpenWeather).
 
