@@ -241,7 +241,7 @@ _Tests for the Weather API:_
 
 We extended the person entity with location of their home given with GPS coordinates, and a new endpoint was added to the application (`/hello/{lastName}/location`). But this part of the code is not tested yet, so extend the existing tests.
 
-1. Add a unit test inside `ExampleControllerTest` to verify that the `location` method correctly returns the home location of a person.
+1. Add a unit test inside `ExampleControllerTest` to verify that the `location` method of the `ExampleController` class correctly returns the home location of a person.
 1. Add an integration test inside `ExampleControllerAPITest` to verify that the new endpoint correctly returns the home location of a person.
 1. Add an E2E test inside `HelloE2ERestTest` to verify that the new REST API endpoint correctly returns the home location of a person.
 
