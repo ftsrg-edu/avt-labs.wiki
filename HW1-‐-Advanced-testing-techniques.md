@@ -196,7 +196,7 @@ Take some time to get to know the application:
  
 __CHECK__ Create a screenshot with the REST API response.
 
-Even for deploying and starting such a simple application, numerous other services and configuration steps were necessary. This is the reason why integration and system-level testing is much harder than unit testing. In unit testing, we mostly mock any environmental dependencies -- now we have to consider these dependencies in our tests.
+Even for deploying and starting such a simple application, numerous other services and configuration steps were necessary. This is the reason why integration and system-level testing is much harder than unit testing. In unit testing, we mostly mock any environmental dependencies &mdash; now we have to consider these dependencies in our tests.
 
 If you are done, stop the application. Let's test.
 
