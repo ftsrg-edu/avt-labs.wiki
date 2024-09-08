@@ -228,14 +228,14 @@ HelloE2ERestTest         |    Yes     |     Yes    |        Yes       | In-memor
 
 _Tests for the Weather API:_
 
- * The main difference when testing a function calling an external API is that we usually we do not want to call the external API directly. The external API call can be slow, expensive and return different responses each time. For this reason we can mock the request at various levels.
- * `WeatherClientTest` shows an example to mock the `RestTemplate` class making the API request using plain Mockito.
- * The next level is when we are playing back a previously recorded response saved in a JSON file (`test/resources/weatherApiResponse.json`). (This approach also has drawbacks, as we cannot detect problems or API changes in the external service.)
+ * The main difference when testing a function calling an external API is that we usually do not want to call the external API directly. The external API call can be slow, expensive, and return different responses each time. For this reason, we can mock the request at various levels.
+ * `WeatherClientTest` shows an example of mocking the `RestTemplate` class, making the API request using plain Mockito.
+ * The next level is when we play back a previously recorded response saved in a JSON file (`test/resources/weatherApiResponse.json`). (This approach also has drawbacks, as we cannot detect problems or API changes in the external service.)
    * Open `WeatherClientIntegrationTest` to see this in action. WireMock intercepts URLs and returns predefined responses.
-   * Note: the tests use their own hardcoded test-specific API key ("someAppId"). Do not modify this, as all the test use this string in place of a real API key.
-   * `WeatherAcceptanceTest` is quite similar, but this time the weather functionality is called through the application's REST API.
+   * Note: the tests use their own hardcoded test-specific API key ("someAppId"). Do not modify this, as all the tests use this string in place of a real API key.
+   * `WeatherAcceptanceTest` is quite similar, but this time, the weather functionality is called through the application's REST API.
 
-**CHECK** run these tests and create a screenshot about the test results.
+**CHECK** run these tests and create a screenshot of the test results.
 
 ### New feature (2p)
 
