@@ -14,6 +14,7 @@ sudo apt install openjdk-17-jdk
 sudo apt install postgresql-14
 sudo snap install intellij-idea-community --classic
 sudo snap install postman
+sudo apt install maven
 ```
 
 You need to install and configure a PostgreSQL database with the following configuration:
