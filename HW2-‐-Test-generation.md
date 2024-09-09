@@ -273,7 +273,7 @@ We will try [Randoop](https://randoop.github.io/randoop/), which uses feedback-d
 
  * Execute the generated tests (`./gradlew test`)
 
- * Examine the generated tests! Randoop generated error-revealing tests (test violating some general contract or some implicit test oracles) and regression tests (tests capturing the current behavior for some generated inputs).
+ * Examine the generated tests! Randoop generated error-revealing tests (tests violating some general contract or some implicit test oracles) and regression tests (tests capturing the current behavior for some generated inputs).
 
  * **Investigate** the error-revealing tests!
    * What are the test checking?
@@ -284,7 +284,7 @@ We will try [Randoop](https://randoop.github.io/randoop/), which uses feedback-d
   ./gradlew second
 ```
 
- * See the fix in the source of the implementation and run again the tests to validate the fixes.
+ * See the fix in the source of the implementation and run the tests again to validate the fixes.
 
 **CHECK:** Describe the issue that caused the tests to fail.
 
@@ -296,7 +296,7 @@ Explore the functionality of Randoop by changing the parameters of the test gene
 Some initial ideas:
  - Change the limits (time, output). Is Randoop able to increase the coverage?
  - Change the values used in tests (nulls, literals...).
- - Change classification of tests (e.g. whether exceptions are considered errors).
+ - Change the classification of tests (e.g. whether exceptions are considered errors).
  - Try to specify expected code behavior with pre- and post-conditions.
 
 **CHECK:** Create a screenshot of the revised test generation commands.
