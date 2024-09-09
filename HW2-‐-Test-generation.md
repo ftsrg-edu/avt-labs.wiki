@@ -141,7 +141,7 @@ Your task is to test that the controller sets the correct interval values.
 
 #### Project setup
 
-Use the WindshieldWiper skeleton project from the `hw1-test-generation` folder in this repository. Clone the `avt-labs` repository and navigate to the appropriate folder.
+Use the WindshieldWiper skeleton project from the `hw2-test-generation` folder in this repository. Clone the `avt-labs` repository and navigate to the appropriate folder.
 
 * The project consists of three sub-modules:
   * `wiper-api`: interface of the SUT,
@@ -245,7 +245,7 @@ We will try [Randoop](https://randoop.github.io/randoop/), thatuses feedback-dir
 
 ### Error-revealing tests (1p)
 
- * Use the Randoop tutorial project from the `hw1-test-generation` folder of the `avt-labs` repository.
+ * Use the Randoop tutorial project from the `hw2-test-generation` folder of the `avt-labs` repository.
    * Note: the documentation of the tutorial is a bit out of date, the syntax of some commands might have changed. Follow this guide, or check Randoop's manual about the actual syntax if you encounter an error.
  * The tutorial contains the implementation of `MyInteger.java`, which has an `add`, `equals` and `multiply` methods among others. The tutorial has several steps, where different versions of MyInteger is copied to the source folder.
 
