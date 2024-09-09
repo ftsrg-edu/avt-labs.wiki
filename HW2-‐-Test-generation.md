@@ -221,7 +221,7 @@ The goal of this homework is to try out tools that can generate tests from sourc
 
 These tools select relevant test inputs achieving high coverage or triggering exceptions. Moreover, they record the observed behavior and return values and encode them in assertions (in this way these tests could be used in regression testing).
 
-We will try [Randoop](https://randoop.github.io/randoop/), thatuses feedback-directed random test generation.
+We will try [Randoop](https://randoop.github.io/randoop/), which uses feedback-directed random test generation.
 
 **WARNING:** Randoop will call the methods in the classes under test with random parameters. Be careful and do not run these tools on code that writes/deletes files, as during test generation it could delete your data!
 
