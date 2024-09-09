@@ -97,7 +97,7 @@ There are several goals for GraphWalker, e.g.:
  @GraphWalker(start = "e_Init", pathGenerator = RandomPath.class, stopCondition = VertexCoverage.class, stopConditionValue = "100")
  ```
 
-(Note: An other option is to specify generators and stopping conditions imperatively in Java code in JUnit `@Test` methods. In this case the usual `test` goal should be called instead of `graphwalker:test`. However, this is not the recommended setup.)
+(Note: Another option is to specify generators and stopping conditions imperatively in Java code in JUnit `@Test` methods. In this case, the usual `test` goal should be called instead of `graphwalker:test`. However, this is not the recommended setup.)
 
 SEE: [GraphWalker Maven](https://github.com/GraphWalker/graphwalker-project/wiki/Maven) (see the various goals in wiki pages on the right)
 
@@ -121,21 +121,21 @@ Try out GraphWalker Studio:
      ```
      http://localhost:9090/studio.html
      ```
- - Create a vertex, set it as start element. Create an other vertex, and connect them with and edge.
-   - __Remember__: `v` should be pressed while clicking for creating a vertex. `e` should be pressed while holding down the left button and dragging the cursor from one vertex to another for creating and edge. (Yes, really.)
-   - Some laptops disable the touchpad when a key is pressed. If you are using a laptop, and creating a vertex or an edge does not work, try to use a mouse or check the configuration of your touchpad.
+ - Create a vertex, set it as the start element. Create another vertex, and connect them with an edge.
+   - __Remember__: `v` should be pressed while clicking for creating a vertex. `e` should be pressed while holding down the left button and dragging the cursor from one vertex to another for creating an edge. (Yes, really.)
+   - Some laptops disable the touchpad when a key is pressed. If you are using a laptop and creating a vertex or an edge does not work, try using a mouse or check the configuration of your touchpad.
  - Simulate the model with the Play button.
- - Save the model. It will download it as `test.json` that can be later renamed.
+ - Save the model. It will be downloaded as `test.json`, which can be renamed later.
 
 **CHECK:** Include a screenshot of your model in GraphWalker Studio running locally on your VM.
 
 ### Windshield wiper exercise (2p)
 
-In this exercise we will create the model from a specification, and write the adaptation code interacting with a Java implementation. (The system to model is greatly simplified compared to reality to fit the timeframe of the lab.)
+In this exercise, we will create the model from a specification and write the adaptation code interacting with a Java implementation. (The system to model is greatly simplified compared to reality to fit the timeframe of the lab.)
 
 #### Specification
 
-The system under test is an automatic, rain-sensing windshield wiper controller. The controller receives the position the user sets for the wiper switch with possible values _off_, _speed one_, _speed two_ or _auto_. The controller in response sets the wiping interval for the wiper motor: for speed one it is 1 second and for speed two it is 0.5 seconds. In the auto mode the controller acts accordingly to the data received from the rain sensor: if the rain sensor reports light rain then it sets the interval to the same as used for speed one, while for heavy rain it sets the interval of speed two. If there is no rain, then it turns off the wiper (interval value 0).
+The system under test is an automatic, rain-sensing windshield wiper controller. The controller receives the position the user sets for the wiper switch with possible values _off_, _speed one_, _speed two_ or _auto_. The controller, in response, sets the wiping interval for the wiper motor: for speed one, it is 1 second, and for speed two, it is 0.5 seconds. In the auto mode, the controller acts according to the data received from the rain sensor: if the rain sensor reports light rain, then it sets the interval to the same as used for speed one, while for heavy rain, it sets the interval of speed two. If there is no rain, then it turns off the wiper (interval value 0).
 
 Your task is to test that the controller sets the correct interval values.
 
@@ -147,15 +147,15 @@ Use the WindshieldWiper skeleton project from the `hw1-test-generation` folder i
   * `wiper-api`: interface of the SUT,
   * `wiper-impl`: implementation of the SUT only available as a JAR file,
   * `wiper-test`: project for the MBT model and test code.
-* The actual SUT is available in a jar file. In the `wiper-impl` folder execute the following command to install it to the local Maven repository:
+* The actual SUT is available in a jar file. In the `wiper-impl` folder, execute the following command to install it to the local Maven repository:
 
   ```
   mvn org.apache.maven.plugins:maven-install-plugin:2.5.2:install-file   -Dfile=wiper-impl-1.0-SNAPSHOT.jar
   ```
 
-  (If you are using Windows, use a Command Prompt for these commands and not a PowerShell window as PowerShell will not interpret the parameters correctly.)
+  (If you are using Windows, use a Command Prompt for these commands and not a PowerShell window, as PowerShell will not interpret the parameters correctly.)
 
-* Change back to the `WindshieldWiper` folder and install the other projects in the local repository (in this way the test module will always find the api module).
+* Change back to the `WindshieldWiper` folder and install the other projects in the local repository (this way, the test module will always find the api module).
 
   ```
   mvn install
@@ -165,8 +165,8 @@ Use the WindshieldWiper skeleton project from the `hw1-test-generation` folder i
 
 * Create a model representing the behavior of the SUT.
   - Open the `WiperModel.json` file from `wiper-test/test/resources` in Studio as a starter.
-  - Pay attention that the model should be abstract and not necessarily contain every detail. The model should use keywords (events, states) from the specification and the domain, and not from the implementation.
-  - Try to work in an iterative way: create first a model without the auto mode.
+  - Pay attention to the fact that the model should be abstract and not necessarily contain every detail. The model should use keywords (events, states) from the specification and the domain, and not from the implementation.
+  - Try to work in an iterative way: create a model without the auto mode first.
   - Did you find anything ambiguous or missing in the specification during model development?
 * Save the model in the same json file.
 * Change to the `wiper-test` folder and check the syntax of your model with the command
@@ -177,7 +177,7 @@ Use the WindshieldWiper skeleton project from the `hw1-test-generation` folder i
   - Interface of the SUT: `WiperController`
   - Two enums used in the interface: `WiperMode`, `RainMode`
   - The SUT calls the wiper motor, which has the following interface: `WiperMotor`
-* Take a look at the `wiper-test` project. From now on work in this project.
+* Take a look at the `wiper-test` project. From now on, work in this project.
   - A sample method in `WiperControllerTest` shows how the SUT can be instantiated (the implementation for the WiperMotor is not available, therefore some kind of test double needs to be used).
 * Generate an interface from the model with 
 
@@ -200,7 +200,7 @@ Use the WindshieldWiper skeleton project from the `hw1-test-generation` folder i
   - Implement the methods defined in the interface:
     - Methods for edges need to call the SUT and perform the appropriate actions.
     - Methods for nodes need to check the state or interactions of the SUT.
-  - As WiperMotor is not implemented yet, use Mockito to mock it.
+  - As WiperMotor has not been implemented yet, use Mockito to mock it.
 
 * Add a suitable generator and stopping condition to the `@GraphWalker` annotation.
 * You can start generating tests with
