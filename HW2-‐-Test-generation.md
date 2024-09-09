@@ -213,7 +213,7 @@ Use the WindshieldWiper skeleton project from the `hw2-test-generation` folder i
 
 **CHECK:** Create a screenshot of your final test code and create a screenshot from the output of GraphWalker.
 
-**CHECK:** Answer the question whether you found any problems. If so, elaborate on what the issue is.
+**CHECK:** Answer the question whether you found any problems.
 
 # Code based test generation
 
