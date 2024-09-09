@@ -261,12 +261,12 @@ We will try [Randoop](https://randoop.github.io/randoop/), which uses feedback-d
  ```
 
  * Generate tests for the MyInteger class. Randoop needs the compiled class files, and you need to set the Java [class path](https://docs.oracle.com/javase/8/docs/technotes/tools/windows/classpath.html) correctly, otherwise Randoop will not find it.
- * Navigate to the root folder of the tutorial. The `MyInteger.class` is located inside the folder `build/classes/java/main/math`, and its fully qualified name is `math.MyInteger`. 
- * Call Randoop to generate tests for MyInteger:
-   * The `:` character is the separator in the class path (`-cp`). Note that the test class is given with its fully qualified name, and the `.class` extension is not needed.
-   * The `--testclass` specifies the class to generate tests for.
-   * The `--junit-output-dir` sets the folder where the generated tests are placed.
-   * The `--output-limit` parameter sets the limit for the number of generated tests.
+   * Navigate to the root folder of the tutorial. The `MyInteger.class` is located inside the folder `build/classes/java/main/math`, and its fully qualified name is `math.MyInteger`. 
+   * Call Randoop to generate tests for MyInteger:
+     * The `:` character is the separator in the class path (`-cp`). Note that the test class is given with its fully qualified name, and the `.class` extension is not needed.
+     * The `--testclass` specifies the class to generate tests for.
+     * The `--junit-output-dir` sets the folder where the generated tests are placed.
+     * The `--output-limit` parameter sets the limit for the number of generated tests.
 ```
   java -cp build/classes/java/main:$RANDOOP_JAR randoop.main.Main gentests --testclass=math.MyInteger --junit-output-dir=src/test/java --output-limit=20
 ```
