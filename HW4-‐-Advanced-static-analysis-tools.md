@@ -1,3 +1,5 @@
+_**Important: This is the 2023 version of this homework. Any portion of it might change for this year, or it might be fully replaced by a different homework.**_
+
 The goal of this homework is to try out advanced static analysis tools.
 
 # Environment setup
