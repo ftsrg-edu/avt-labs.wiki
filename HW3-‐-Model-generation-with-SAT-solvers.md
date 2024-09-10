@@ -1,3 +1,5 @@
+**Important: This is the 2023 version of this homework. Any portion of it might change for this year, or it might be fully replaced by a different homework.**
+
 # Introduction
 
 The running example of this homework is a simplified *Cyber-Physical System*. The structure of the system is shown in the class diagram below:
