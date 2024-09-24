@@ -28,7 +28,7 @@ You have to define the semantics of needed statements in the `StmtToExprVisitor`
  
 Hints:
 - First, explore the available properties of the different statements: it might help you find out what you need to do.
-- Use the `inc` method of VarIndexing to increment the version of a variable when assigned.
+- A `VarIndexing` object associates indices (versions) to variables. Use the `inc` method of VarIndexing to increment the version of a variable when assigned (relevant in assign or havoc statements).
 - `ExprUtils.applyPrimes(expr, indexing)` replaces each variable in the expression with its corresponding primed version primed as many times as defined by the indexing (e.g., if the index 2 is associated to `x` in the indexing, then occurrences of `x` in `expr` will be replaced by `x''`) and returns the new expression.
 - `AbstractExprs.Eq(expr1, expr2)` creates an equality expression between `expr1` and `expr2`.
 - `BoolExprs.True()` creates an expression representing true.
