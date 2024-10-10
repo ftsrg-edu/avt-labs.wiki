@@ -21,7 +21,7 @@ Infer can be run in different ways depending on the build system of your project
 
 ## Simple example (1p)
 
-If you are only analyzing a few files (without a project) Infer can be executed based on the `javac` command.
+If you are only analyzing a few files (without a project), Infer can be executed based on the `javac` command.
 
 * Try Infer on the simple example files located in the [Java examples folder of the Infer repository](https://github.com/facebook/infer/tree/master/examples/java_hello)!  
   `infer run -- javac Hello.java Pointers.java Resources.java`  
@@ -34,7 +34,7 @@ If you are only analyzing a few files (without a project) Infer can be executed 
 
 Infer supports various build systems, including Maven ([see full list](http://fbinfer.com/docs/analyzing-apps-or-projects)).
 * Clone the Algorithms project located on [GitHub](https://github.com/pedrovgs/Algorithms)!
-* The configuration of the project is a bit outdated, add the following to the `pom.xml`:
+* The configuration of the project is a bit outdated; add the following to the `pom.xml`:
 
 ```
 <properties>
@@ -45,9 +45,9 @@ Infer supports various build systems, including Maven ([see full list](http://fb
 
 * Check if the project can be compiled with `mvn compile`!
 * Make sure that the project is clean (`mvn clean`) before running Infer!
-* Run Infer by `infer run -- mvn compile`! Note, that for the first run, it might take some minutes.
+* Run Infer by `infer run -- mvn compile`! Note that the first run might take some minutes.
 * Examine the results!
-  * Classify the bugs found! Are there any false alarms? If yes, was it trivial to detect that it is a false alarm?
+  * Classify the bugs found! Are there any false alarms? If yes, was it trivial to detect that it was a false alarm?
   * Are there any potential bugs?
 
 **CHECK:** Create a screenshot of the list of bugs. Write next to each bug whether it is a false alarm or a pontential bug. *Hint: you can open the `infer-out/report.txt` file and write below/above each bug.*
@@ -74,11 +74,11 @@ around the end of it. Change `1.5` to `1.8` in both lines.
     * If you don't have anything else to do while waiting for Infer and want to have a good laugh, you can check out [this article](https://gist.github.com/timvisee/fcda9bbdff88d45cc9061606b4b923ca?fbclid=IwAR3cxzWWhgkNJnIJNeyjC0rFT2F0ud_TWlaoo0YJ1Pacnybp6ovqCY2c2cg) about why time/date libraries (such as this project) are important and not worth to reinvent.
     * You can also start the next (CPAChecker) exercise while waiting for Infer.
 * Examine the results!
-  * In this case Infer finds a lot more issues, but truncates the output in the terminal. Check out `infer-out/report.txt`!
-  * What is the type of issue Infer reported the highest number of? Is it easy to detect if the issue is a false alarm or not in these cases? Is it easy to find these type of issues without a static analyzer?
+  * In this case, Infer finds a lot more issues, but it truncates the output in the terminal. Check out `infer-out/report.txt`!
+  * What is the type of issue Infer reported the highest number of? Is it easy to detect if the issue is a false alarm or not in these cases? Is it easy to find this type of issue without a static analyzer?
   * Find this type of issue on this page of the [Infer documentation](https://fbinfer.com/docs/all-issue-types) to understand it better.
 
-**CHECK:** Create a screenshot of showing this type of issue in the Infer output. Based on what conditions these types of issues were checked and reported in this case and not in the Algorithms project? Explain this in your answer. *(Hint: the answer is in the Infer documentation you just checked out above.)*
+**CHECK:** Create a screenshot showing this type of issue in the Infer output. Based on what conditions was this type of issue checked and reported in this case and not in the Algorithms project? Explain this in your answer. *(Hint: the answer is in the Infer documentation you just checked out above.)*
   
 # CPAchecker (2p)
 
@@ -87,7 +87,7 @@ around the end of it. Change `1.5` to `1.8` in both lines.
 
   `./scripts/cpa.sh -default doc/examples/example.c` 
 
-* The result of verification appears on the console and additional files are generated in the `./output` folder. Examine the results, starting with the html file (`Report.html` or `Counterexample.html` depending on the result)!
+* The result of the verification appears on the console, and additional files are generated in the `./output` folder. Examine the results, starting with the html file (`Report.html` or `Counterexample.html` depending on the result)!
   * The CFA (Control Flow Automata) tab contains the graphical representation of the program.
   * The ARG tab contains the abstract reachability graph, which represents the possible states of the program.
   * The Source tab shows the original code.
