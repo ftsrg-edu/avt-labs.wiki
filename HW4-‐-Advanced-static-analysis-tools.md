@@ -48,7 +48,7 @@ Infer supports various build systems, including Maven ([see full list](http://fb
   * Classify the bugs found! Are there any false alarms? If yes, was it trivial to detect that it was a false alarm?
   * Are there any potential bugs?
 
-**CHECK:** Create a screenshot of the list of bugs. Write next to each bug whether it is a false alarm or a pontential bug. *Hint: you can open the `infer-out/report.txt` file and write below/above each bug.*
+**CHECK:** Create a screenshot of the list of bugs. Write next to each bug whether it is a false alarm or a potential bug. *Hint: you can open the `infer-out/report.txt` file and write below/above each bug.*
 
   * If there are potential bugs, fix one of them! Run Infer again and examine the results!
 
