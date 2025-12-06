@@ -24,7 +24,7 @@ Expect the build to fail at the beginning due to missing implementation and fail
 
 ## Task 1: Define Semantics of Statements
 
-You have to define the semantics of needed statements in the `StmtToExprVisitor` class. For each statement, you need to return an expression describing the semantics of the statement and the (potentially) updated indexing as a StmtUnfoldResult object.
+You have to define the semantics of needed statements in the `StmtToExprVisitor` class. For each statement, you need to return an expression describing the semantics of the statement and the (potentially) updated indexing as a StmtToExprResult object.
  
 Hints:
 - First, explore the available properties of the different statements: it might help you find out what you need to do.
